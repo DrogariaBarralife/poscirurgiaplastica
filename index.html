@@ -1,366 +1,663 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Pós-Operatório | Nova Rede Drogarias</title>
 
+<meta name="description"
+content="Envie sua receita pelo WhatsApp e receba os valores dos medicamentos prescritos para o seu pós-operatório.">
+
 <style>
+
+:root{
+    --azul:#0b4fb3;
+    --azul-escuro:#12386f;
+    --azul-claro:#edf6ff;
+    --verde:#11b857;
+    --verde-escuro:#079648;
+    --texto:#102b52;
+    --cinza:#63758d;
+    --linha:#dbe8f5;
+    --branco:#ffffff;
+}
+
 *{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  color:#17345b;
-  background:#fff;
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    color:var(--texto);
+    background:#fff;
+    line-height:1.5;
 }
 
+a{
+    text-decoration:none;
+}
+
+.container{
+    width:min(1180px, calc(100% - 36px));
+    margin:auto;
+}
+
+/* CABEÇALHO */
+
 header{
-  background:#fff;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #eee;
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.97);
+    border-bottom:1px solid #edf2f7;
+}
+
+.menu{
+    min-height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
 }
 
 .logo{
-  font-size:28px;
-  font-weight:bold;
-  color:#24378c;
+    font-size:30px;
+    font-weight:900;
+    color:#24378c;
 }
 
 .logo span{
-  color:#00a5df;
+    color:#00a5df;
 }
 
 .logo small{
-  display:block;
-  color:#e3262e;
-  font-style:italic;
-  font-size:18px;
+    display:block;
+    font-size:17px;
+    color:#e3262e;
+    font-style:italic;
 }
+
+nav{
+    display:flex;
+    gap:27px;
+}
+
+nav a{
+    color:#173b68;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:var(--azul);
+}
+
+/* BOTÕES */
 
 .whatsapp{
-  display:inline-block;
-  background:#10b954;
-  color:white;
-  padding:17px 25px;
-  border-radius:30px;
-  text-decoration:none;
-  font-weight:bold;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+
+    background:var(--verde);
+    color:white;
+
+    padding:16px 25px;
+    border-radius:40px;
+
+    font-weight:900;
+    font-size:14px;
+
+    box-shadow:0 10px 25px rgba(17,184,87,.25);
+
+    transition:.2s;
 }
 
+.whatsapp:hover{
+    background:var(--verde-escuro);
+    transform:translateY(-1px);
+}
+
+/* HERO */
+
 .hero{
-  padding:70px 7%;
-  background:linear-gradient(120deg,#f5faff,#ffffff);
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
+    background:
+    linear-gradient(
+        110deg,
+        #f7fbff 0%,
+        #ffffff 55%,
+        #eef6ff 100%
+    );
+
+    padding:65px 0;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:55px;
+    align-items:center;
 }
 
 .tag{
-  display:inline-block;
-  background:#e7f3ff;
-  color:#0563c9;
-  padding:9px 15px;
-  border-radius:20px;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:20px;
+    display:inline-block;
+
+    background:#e9f3ff;
+    color:var(--azul);
+
+    padding:9px 15px;
+    border-radius:30px;
+
+    font-size:12px;
+    font-weight:900;
 }
 
 h1{
-  font-size:56px;
-  line-height:1.05;
-  margin-bottom:20px;
-  color:#12356b;
+    font-size:clamp(43px,5vw,68px);
+    line-height:1.03;
+
+    letter-spacing:-2px;
+
+    margin:20px 0;
+    color:var(--azul-escuro);
 }
 
 h1 span{
-  color:#0563c9;
+    color:#1268cd;
 }
 
-.hero p{
-  font-size:20px;
-  line-height:1.6;
-  color:#4d6078;
-  margin-bottom:30px;
+.hero-texto{
+    font-size:20px;
+    color:#50647e;
+    max-width:650px;
+    margin-bottom:28px;
 }
 
-.card{
-  background:white;
-  padding:35px;
-  border-radius:25px;
-  box-shadow:0 15px 45px rgba(0,60,120,.12);
+/* QUADRO HERO */
+
+.hero-card{
+    background:white;
+
+    border-radius:28px;
+
+    padding:38px;
+
+    box-shadow:
+    0 18px 50px rgba(10,69,145,.12);
+
+    border:1px solid #e2ecf7;
 }
 
-.card h2{
-  font-size:27px;
-  margin-bottom:20px;
-}
-
-.item{
-  margin:15px 0;
-  font-size:17px;
+.hero-card h2{
+    font-size:30px;
+    color:#0b438f;
+    margin-top:0;
 }
 
 .check{
-  color:#10a957;
-  font-weight:bold;
-  margin-right:8px;
+    display:flex;
+    gap:10px;
+
+    margin:16px 0;
+
+    color:#425d7b;
 }
+
+.check strong{
+    color:var(--verde);
+}
+
+/* BENEFÍCIOS PEQUENOS */
+
+.mini-beneficios{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:35px;
+}
+
+.mini{
+    text-align:center;
+}
+
+.icone{
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    background:white;
+    border:1px solid #cfe0f3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:auto;
+
+    font-size:25px;
+}
+
+.mini b{
+    display:block;
+    margin-top:9px;
+    font-size:13px;
+}
+
+/* SEÇÕES */
 
 section{
-  padding:75px 7%;
+    padding:75px 0;
 }
 
-.title{
-  text-align:center;
-  max-width:800px;
-  margin:0 auto 50px;
+.titulo{
+    text-align:center;
+    margin-bottom:45px;
 }
 
-.title h2{
-  font-size:40px;
-  margin-bottom:15px;
+.titulo h2{
+    color:var(--azul);
+    font-size:37px;
+    margin-bottom:10px;
 }
 
-.title p{
-  color:#64748b;
-  font-size:18px;
+.titulo p{
+    color:var(--cinza);
+    font-size:17px;
 }
 
-.steps{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:20px;
+/* PASSOS */
+
+.passos{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:15px;
 }
 
-.step{
-  text-align:center;
-  padding:25px 15px;
+.passo{
+    text-align:center;
 }
 
-.number{
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  background:#0563c9;
-  color:white;
-  margin:0 auto 18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
+.numero{
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    background:white;
+    border:1px solid #cfe0f3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 15px;
+
+    color:var(--azul);
+    font-size:27px;
+
+    position:relative;
 }
 
-.step h3{
-  margin-bottom:10px;
+.numero span{
+    position:absolute;
+
+    top:-8px;
+    left:-4px;
+
+    width:25px;
+    height:25px;
+
+    border-radius:50%;
+
+    background:var(--azul);
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:12px;
+    font-weight:bold;
 }
 
-.step p{
-  color:#64748b;
-  font-size:14px;
-  line-height:1.5;
+.passo h3{
+    font-size:15px;
+    line-height:1.2;
 }
+
+.passo p{
+    color:var(--cinza);
+    font-size:12px;
+}
+
+/* HOSPITAL */
 
 .hospital{
-  background:#eef7ff;
+    background:#f2f8ff;
 }
 
 .hospital-box{
-  max-width:1050px;
-  margin:auto;
-  background:white;
-  padding:50px;
-  border-radius:30px;
-  box-shadow:0 15px 45px rgba(0,60,120,.08);
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+
+    border-radius:28px;
+    overflow:hidden;
+
+    background:white;
+
+    border:1px solid #d8e8f7;
+
+    box-shadow:
+    0 15px 40px rgba(10,69,145,.10);
 }
 
-.hospital-box h2{
-  font-size:39px;
-  margin-bottom:20px;
+.hospital-texto{
+    padding:45px;
 }
 
-.hospital-box p{
-  color:#64748b;
-  line-height:1.7;
-  margin-bottom:20px;
+.diferencial{
+    color:var(--azul);
+
+    font-size:12px;
+    font-weight:900;
+
+    letter-spacing:1px;
 }
 
-.recepcao{
-  min-height:300px;
-  border-radius:25px;
-  background:linear-gradient(135deg,#dcecff,#f7fbff);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-size:28px;
-  font-weight:bold;
-  color:#0563c9;
+.hospital h2{
+    font-size:38px;
+    line-height:1.08;
+
+    margin:12px 0 25px;
 }
 
-.benefits{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:25px;
+.hospital h2 span{
+    color:#1268cd;
 }
 
-.benefit{
-  padding:25px;
-  text-align:center;
+.hospital-ilustracao{
+    min-height:400px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #e0efff,
+        #f8fbff
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    color:var(--azul);
 }
 
-.benefit-icon{
-  font-size:35px;
-  margin-bottom:15px;
+.hospital-ilustracao div{
+    background:white;
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:
+    0 15px 35px rgba(10,69,145,.12);
 }
 
-.benefit h3{
-  margin-bottom:10px;
+.hospital-ilustracao strong{
+    font-size:22px;
 }
 
-.benefit p{
-  color:#64748b;
-  font-size:14px;
+/* POR QUE ESCOLHER */
+
+.vantagens{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
 }
+
+.vantagem{
+    text-align:center;
+    padding:20px;
+}
+
+.vantagem .icone{
+    width:65px;
+    height:65px;
+    font-size:28px;
+}
+
+.vantagem h3{
+    color:var(--azul-escuro);
+}
+
+.vantagem p{
+    color:var(--cinza);
+    font-size:14px;
+}
+
+/* CTA */
 
 .cta{
-  margin:20px 7% 70px;
-  padding:50px;
-  border-radius:30px;
-  background:linear-gradient(120deg,#073f91,#0563c9);
-  color:white;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:30px;
+    background:
+    linear-gradient(
+        120deg,
+        #063783,
+        #0d58bb
+    );
+
+    color:white;
+
+    border-radius:28px;
+
+    padding:45px;
+
+    display:grid;
+    grid-template-columns:1fr auto;
+
+    gap:30px;
+
+    align-items:center;
 }
 
 .cta h2{
-  font-size:38px;
+    font-size:39px;
+    line-height:1.05;
+    margin:0 0 8px;
 }
 
 .cta p{
-  margin-top:8px;
-  opacity:.9;
+    color:#dbeaff;
+    margin:0;
 }
 
-.cta .whatsapp{
-  font-size:18px;
-  white-space:nowrap;
-}
+/* RODAPÉ */
 
 footer{
-  background:#f5f8fc;
-  padding:35px 7%;
-  text-align:center;
-  color:#64748b;
-  font-size:13px;
-  line-height:1.7;
+    background:#f6f9fc;
+
+    margin-top:70px;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    color:#697d94;
+
+    font-size:12px;
 }
 
-.floating{
-  position:fixed;
-  right:25px;
-  bottom:25px;
-  background:#10b954;
-  color:white;
-  width:65px;
-  height:65px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  font-size:28px;
-  box-shadow:0 8px 25px rgba(0,0,0,.2);
+/* WHATSAPP FLUTUANTE */
+
+.whatsapp-flutuante{
+    position:fixed;
+
+    right:24px;
+    bottom:24px;
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:var(--verde);
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:29px;
+
+    box-shadow:
+    0 12px 30px rgba(17,184,87,.35);
+
+    z-index:200;
 }
+
+/* CELULAR */
 
 @media(max-width:900px){
 
-  header .whatsapp{
-    display:none;
-  }
+    nav{
+        display:none;
+    }
 
-  .hero{
-    grid-template-columns:1fr;
-  }
+    .hero-grid,
+    .hospital-box{
+        grid-template-columns:1fr;
+    }
 
-  h1{
-    font-size:42px;
-  }
+    .passos{
+        grid-template-columns:repeat(3,1fr);
+    }
 
-  .steps{
-    grid-template-columns:1fr 1fr;
-  }
+    .vantagens{
+        grid-template-columns:1fr 1fr;
+    }
 
-  .hospital-box{
-    grid-template-columns:1fr;
-  }
+    .cta{
+        grid-template-columns:1fr;
+    }
 
-  .benefits{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .cta{
-    flex-direction:column;
-    align-items:flex-start;
-  }
 }
 
-@media(max-width:550px){
+@media(max-width:600px){
 
-  .steps,
-  .benefits{
-    grid-template-columns:1fr;
-  }
+    .menu > .whatsapp{
+        display:none;
+    }
 
-  h1{
-    font-size:37px;
-  }
+    h1{
+        font-size:42px;
+    }
 
-  .hospital-box{
-    padding:30px;
-  }
+    .hero{
+        padding-top:40px;
+    }
 
-  .cta{
-    margin:15px;
-    padding:30px;
-  }
+    .hero-texto{
+        font-size:18px;
+    }
+
+    .mini-beneficios{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .passos{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .vantagens{
+        grid-template-columns:1fr;
+    }
+
+    .hospital-texto{
+        padding:30px 23px;
+    }
+
+    .hospital h2{
+        font-size:31px;
+    }
+
+    .cta{
+        padding:30px 23px;
+    }
+
+    .cta h2{
+        font-size:31px;
+    }
+
 }
+
 </style>
 </head>
 
+
 <body>
 
+
 <header>
+
+<div class="container menu">
 
 <div class="logo">
 nova<span>rede</span>
 <small>Drogarias</small>
 </div>
 
-<a class="whatsapp"
-href="https://wa.me/5521974377551?text=Olá!%20Quero%20enviar%20minha%20prescrição%20e%20receber%20os%20valores."
-target="_blank">
-FALAR NO WHATSAPP
+<nav>
+
+<a href="#">Início</a>
+
+<a href="#como">
+Como Funciona
 </a>
+
+<a href="#beneficios">
+Benefícios
+</a>
+
+<a href="#hospital">
+No Hospital
+</a>
+
+</nav>
+
+
+<a
+class="whatsapp"
+target="_blank"
+href="https://wa.me/5521974377551?text=Ol%C3%A1%21%20Vim%20pelo%20site%20P%C3%B3s-Operat%C3%B3rio%20da%20Nova%20Rede%20Drogarias.%20Vou%20enviar%20minha%20receita%20leg%C3%ADvel%20e%20completa%20para%20receber%20os%20valores%20dos%20medicamentos%20prescritos.">
+
+💬 FALAR NO WHATSAPP
+
+</a>
+
+</div>
 
 </header>
 
 
+<main>
+
+
 <div class="hero">
+
+<div class="container hero-grid">
+
 
 <div>
 
@@ -368,212 +665,573 @@ FALAR NO WHATSAPP
 ESPECIALISTAS EM PÓS-OPERATÓRIO DE CIRURGIA PLÁSTICA
 </div>
 
+
 <h1>
-Você cuida da cirurgia.<br>
-<span>Nós cuidamos dos medicamentos.</span>
+
+Você cuida da cirurgia.
+
+<br>
+
+<span>
+Nós cuidamos dos medicamentos.
+</span>
+
 </h1>
 
-<p>
-Envie a prescrição do seu médico.
-Nós organizamos sua lista, informamos os valores
-e preparamos seus medicamentos para que você
-tenha uma preocupação a menos.
+
+<p class="hero-texto">
+
+Envie a prescrição do seu médico pelo WhatsApp.
+
+Nós conferimos sua lista, informamos os valores
+e preparamos os medicamentos prescritos para que
+você tenha uma preocupação a menos antes da cirurgia.
+
 </p>
 
-<a class="whatsapp"
-href="https://wa.me/5521974377551?text=Olá!%20Já%20tenho%20minha%20prescrição.%20Quero%20receber%20os%20valores."
-target="_blank">
 
-ENVIAR RECEITA E RECEBER VALORES
+<a
+class="whatsapp"
+target="_blank"
+href="https://wa.me/5521974377551?text=Ol%C3%A1%21%20Vim%20pelo%20site%20P%C3%B3s-Operat%C3%B3rio%20da%20Nova%20Rede%20Drogarias.%20Vou%20enviar%20minha%20receita%20leg%C3%ADvel%20e%20completa%20para%20receber%20os%20valores%20dos%20medicamentos%20prescritos.">
+
+💬 ENVIAR RECEITA E RECEBER VALORES
 
 </a>
 
+
+<div class="mini-beneficios">
+
+<div class="mini">
+
+<div class="icone">
+🛡️
 </div>
 
-
-<div class="card">
-
-<h2>Pós-operatório sem preocupações</h2>
-
-<div class="item">
-<span class="check">✓</span>
-Seu médico define o protocolo.
-</div>
-
-<div class="item">
-<span class="check">✓</span>
-Você envia a prescrição.
-</div>
-
-<div class="item">
-<span class="check">✓</span>
-Nós organizamos sua lista.
-</div>
-
-<div class="item">
-<span class="check">✓</span>
-Você recebe os valores pelo WhatsApp.
-</div>
-
-<div class="item">
-<span class="check">✓</span>
-Preparamos tudo com discrição.
-</div>
-
-</div>
+<b>
+Mais tranquilidade
+</b>
 
 </div>
 
 
-<section>
+<div class="mini">
 
-<div class="title">
+<div class="icone">
+📋
+</div>
 
-<h2>Como funciona</h2>
-
-<p>
-Cada médico pode utilizar um protocolo diferente.
-Por isso, trabalhamos sempre a partir da sua prescrição.
-</p>
+<b>
+Sua prescrição
+</b>
 
 </div>
 
 
-<div class="steps">
+<div class="mini">
 
-<div class="step">
+<div class="icone">
+💬
+</div>
 
-<div class="number">1</div>
-
-<h3>Seu médico prescreve</h3>
-
-<p>
-O médico define os medicamentos adequados
-ao seu procedimento.
-</p>
+<b>
+Atendimento online
+</b>
 
 </div>
 
 
-<div class="step">
+<div class="mini">
 
-<div class="number">2</div>
-
-<h3>Envie pelo WhatsApp</h3>
-
-<p>
-Envie uma foto ou arquivo da prescrição.
-</p>
-
+<div class="icone">
+🔒
 </div>
 
-
-<div class="step">
-
-<div class="number">3</div>
-
-<h3>Montamos sua lista</h3>
-
-<p>
-Conferimos os medicamentos prescritos
-e verificamos a disponibilidade.
-</p>
-
-</div>
-
-
-<div class="step">
-
-<div class="number">4</div>
-
-<h3>Receba os valores</h3>
-
-<p>
-Enviamos a cotação diretamente para você.
-</p>
-
-</div>
-
-
-<div class="step">
-
-<div class="number">5</div>
-
-<h3>Compra online</h3>
-
-<p>
-Após a confirmação, deixamos tudo preparado.
-</p>
+<b>
+Discrição
+</b>
 
 </div>
 
 </div>
 
-</section>
+</div>
 
 
-<section class="hospital">
-
-<div class="hospital-box">
-
-<div>
+<div class="hero-card">
 
 <h2>
-Se o protocolo for prescrito antes da cirurgia,
-nós cuidamos de tudo.
+Pós-operatório sem preocupações
+</h2>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Seu médico define o protocolo.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Você envia sua receita legível e completa.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Nós conferimos os medicamentos prescritos.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Você recebe os valores pelo WhatsApp.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Após a confirmação, preparamos tudo com discrição.
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<section id="como">
+
+<div class="container">
+
+
+<div class="titulo">
+
+<h2>
+Como funciona
 </h2>
 
 <p>
-Envie a prescrição com antecedência e receba
-os valores pelo WhatsApp.
+
+Cada médico pode utilizar um protocolo diferente.
+
+Por isso, trabalhamos sempre a partir da
+prescrição individual de cada paciente.
+
 </p>
+
+</div>
+
+
+<div class="passos">
+
+
+<div class="passo">
+
+<div class="numero">
+
+<span>1</span>
+
+👨‍⚕️
+
+</div>
+
+<h3>
+Seu médico prescreve
+</h3>
 
 <p>
-Após a confirmação da compra, podemos combinar
-a entrega dos medicamentos embalados discretamente
-na recepção do hospital.
+O médico define o protocolo pós-operatório.
 </p>
 
-<div class="item">
-<span class="check">✓</span>
-Medicamentos preparados antecipadamente.
 </div>
 
-<div class="item">
-<span class="check">✓</span>
-Embalagem discreta.
+
+<div class="passo">
+
+<div class="numero">
+
+<span>2</span>
+
+💬
+
 </div>
 
-<div class="item">
-<span class="check">✓</span>
-Retirada durante o check-in.
+<h3>
+Envie pelo WhatsApp
+</h3>
+
+<p>
+Envie sua receita legível e completa.
+</p>
+
 </div>
 
-<div class="item">
-<span class="check">✓</span>
-Uma preocupação a menos na alta hospitalar.
+
+<div class="passo">
+
+<div class="numero">
+
+<span>3</span>
+
+📋
+
 </div>
+
+<h3>
+Conferimos sua lista
+</h3>
+
+<p>
+Verificamos os itens prescritos.
+</p>
+
+</div>
+
+
+<div class="passo">
+
+<div class="numero">
+
+<span>4</span>
+
+R$
+
+</div>
+
+<h3>
+Receba os valores
+</h3>
+
+<p>
+Enviamos a cotação pelo WhatsApp.
+</p>
+
+</div>
+
+
+<div class="passo">
+
+<div class="numero">
+
+<span>5</span>
+
+💳
+
+</div>
+
+<h3>
+Compra online
+</h3>
+
+<p>
+Você confirma a compra de forma prática.
+</p>
+
+</div>
+
+
+<div class="passo">
+
+<div class="numero">
+
+<span>6</span>
+
+📦
+
+</div>
+
+<h3>
+Preparamos tudo
+</h3>
+
+<p>
+Organizamos os medicamentos com discrição.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+class="hospital"
+id="hospital">
+
+<div class="container hospital-box">
+
+
+<div class="hospital-texto">
+
+
+<div class="diferencial">
+
+DIFERENCIAL NOVA REDE
+
+</div>
+
+
+<h2>
+
+Se o protocolo for prescrito antes da cirurgia,
+podemos deixar seus medicamentos na
+
+<span>
+recepção do hospital.
+</span>
+
+</h2>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Você envia a prescrição antecipadamente.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Recebe os valores e confirma sua compra.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Preparamos os medicamentos prescritos
+em embalagem discreta.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+Quando previamente combinado,
+podemos deixar o pedido na recepção do hospital.
+</span>
+
+</div>
+
+
+<div class="check">
+
+<strong>✓</strong>
+
+<span>
+No dia da cirurgia, você pode retirar
+durante o check-in.
+</span>
+
+</div>
+
 
 <br>
 
-<a class="whatsapp"
-href="https://wa.me/5521974377551?text=Olá!%20Meu%20médico%20já%20prescreveu%20o%20pós-operatório.%20Quero%20receber%20os%20valores."
-target="_blank">
 
-QUERO DEIXAR TUDO ORGANIZADO
+<a
+class="whatsapp"
+target="_blank"
+href="https://wa.me/5521974377551?text=Ol%C3%A1%21%20Vim%20pelo%20site%20P%C3%B3s-Operat%C3%B3rio%20da%20Nova%20Rede%20Drogarias.%20Vou%20enviar%20minha%20receita%20leg%C3%ADvel%20e%20completa%20para%20receber%20os%20valores%20dos%20medicamentos%20prescritos.">
+
+💬 QUERO DEIXAR TUDO ORGANIZADO
 
 </a>
 
+
 </div>
 
 
-<div class="recepcao">
+<div class="hospital-ilustracao">
 
-RECEPÇÃO DO HOSPITAL
+<div>
+
+<div style="font-size:55px;">
+🏥
+</div>
+
+<strong>
+CHECK-IN COM TRANQUILIDADE
+</strong>
+
 <br><br>
+
 📦
+
 <br>
+
 Embalagem discreta
+
+<br><br>
+
+<small>
+
+Você chega para a cirurgia
+com uma preocupação a menos.
+
+</small>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<section id="beneficios">
+
+<div class="container">
+
+
+<div class="titulo">
+
+<h2>
+Por que escolher a Nova Rede Drogarias?
+</h2>
+
+<p>
+
+Um atendimento pensado para facilitar
+a compra da prescrição do seu pós-operatório.
+
+</p>
+
+</div>
+
+
+<div class="vantagens">
+
+
+<div class="vantagem">
+
+<div class="icone">
+🏅
+</div>
+
+<h3>
+Especialistas em pós-operatório
+</h3>
+
+<p>
+
+Experiência no atendimento de prescrições
+relacionadas ao pós-operatório
+de cirurgia plástica.
+
+</p>
+
+</div>
+
+
+<div class="vantagem">
+
+<div class="icone">
+🏷️
+</div>
+
+<h3>
+Preços competitivos
+</h3>
+
+<p>
+
+Buscamos boas condições para
+os medicamentos da sua prescrição.
+
+</p>
+
+</div>
+
+
+<div class="vantagem">
+
+<div class="icone">
+🔒
+</div>
+
+<h3>
+Discrição
+</h3>
+
+<p>
+
+Atendimento reservado
+e preparação cuidadosa do pedido.
+
+</p>
+
+</div>
+
+
+<div class="vantagem">
+
+<div class="icone">
+💬
+</div>
+
+<h3>
+Atendimento humanizado
+</h3>
+
+<p>
+
+Nossa equipe acompanha você
+durante o processo de cotação e compra.
+
+</p>
+
+</div>
+
 
 </div>
 
@@ -584,120 +1242,70 @@ Embalagem discreta
 
 <section>
 
-<div class="title">
-
-<h2>Por que escolher a Nova Rede Drogarias?</h2>
-
-<p>
-Atendimento pensado para facilitar a compra
-dos medicamentos prescritos para o pós-operatório.
-</p>
-
-</div>
-
-
-<div class="benefits">
-
-<div class="benefit">
-
-<div class="benefit-icon">💊</div>
-
-<h3>Especialistas</h3>
-
-<p>
-Experiência com medicamentos utilizados
-em protocolos pós-operatórios.
-</p>
-
-</div>
-
-
-<div class="benefit">
-
-<div class="benefit-icon">🏷️</div>
-
-<h3>Preços competitivos</h3>
-
-<p>
-Buscamos boas condições para
-a sua prescrição.
-</p>
-
-</div>
-
-
-<div class="benefit">
-
-<div class="benefit-icon">🔒</div>
-
-<h3>Discrição</h3>
-
-<p>
-Atendimento reservado e
-embalagem discreta.
-</p>
-
-</div>
-
-
-<div class="benefit">
-
-<div class="benefit-icon">💬</div>
-
-<h3>Atendimento humano</h3>
-
-<p>
-Nossa equipe acompanha você
-durante todo o processo.
-</p>
-
-</div>
-
-</div>
-
-</section>
+<div class="container">
 
 
 <div class="cta">
 
+
 <div>
 
 <h2>
-Já está com a receita em mãos?
+
+Já está com a receita
+em mãos?
+
 </h2>
 
 <p>
-Envie agora e receba os valores dos medicamentos pelo WhatsApp.
+
+Envie sua receita legível e completa
+e receba os valores pelo WhatsApp.
+
 </p>
 
 </div>
 
-<a class="whatsapp"
-href="https://wa.me/5521974377551?text=Olá!%20Quero%20enviar%20minha%20receita%20e%20receber%20os%20valores."
-target="_blank">
 
-ENVIAR MINHA RECEITA
+<a
+class="whatsapp"
+target="_blank"
+href="https://wa.me/5521974377551?text=Ol%C3%A1%21%20Vim%20pelo%20site%20P%C3%B3s-Operat%C3%B3rio%20da%20Nova%20Rede%20Drogarias.%20Vou%20enviar%20minha%20receita%20leg%C3%ADvel%20e%20completa%20para%20receber%20os%20valores%20dos%20medicamentos%20prescritos.">
+
+💬 ENVIAR MINHA RECEITA
 
 </a>
 
+
 </div>
+
+</div>
+
+</section>
+
+
+</main>
 
 
 <footer>
 
-<strong>Nova Rede Drogarias</strong>
+<strong>
+Nova Rede Drogarias
+</strong>
 
 <br><br>
 
 Este site não substitui orientação médica.
-Os medicamentos devem ser utilizados conforme
-prescrição e orientação de profissional habilitado.
+
+Os medicamentos devem ser utilizados
+conforme prescrição e orientação
+de profissional habilitado.
 
 <br>
 
-A dispensação de medicamentos sujeitos à prescrição
-depende da apresentação e validação da receita,
-quando exigida.
+A dispensação de medicamentos sujeitos
+à prescrição depende da apresentação
+e validação da receita quando exigida.
 
 <br><br>
 
@@ -706,13 +1314,17 @@ Imagens meramente ilustrativas.
 </footer>
 
 
-<a class="floating"
-href="https://wa.me/5521974377551?text=Olá!%20Quero%20enviar%20minha%20prescrição%20e%20receber%20os%20valores."
-target="_blank">
+<a
+class="whatsapp-flutuante"
+target="_blank"
+aria-label="Falar pelo WhatsApp"
+href="https://wa.me/5521974377551?text=Ol%C3%A1%21%20Vim%20pelo%20site%20P%C3%B3s-Operat%C3%B3rio%20da%20Nova%20Rede%20Drogarias.%20Vou%20enviar%20minha%20receita%20leg%C3%ADvel%20e%20completa%20para%20receber%20os%20valores%20dos%20medicamentos%20prescritos.">
 
-●
+💬
 
 </a>
 
+
 </body>
+
 </html>
